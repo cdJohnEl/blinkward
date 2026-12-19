@@ -1,0 +1,51 @@
+# Publishes the Android app as a public Release download, next to the Windows installer.
+# Push a branch named upload-android/<version> (for example upload-android/1.0.4) that
+# holds the APK under android-upload/ (Xclude-<version>.apk plus a SHA256 file).
+# This workflow checks the SHA-256, creates Release android-v<version> with the APK
+# attached (not marked "latest", so Windows downloads keep working), then deletes the branch.
+name: Publish Android app
+
+on:
+  push:
+    branches: ["upload-android/**"]
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the APK
+        id: apk
+        run: |
+          version="${GITHUB_REF_NAME#upload-android/}"
+          cd android-upload
+          sha256sum -c SHA256
+          file=$(ls *.apk | head -1)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "file=android-upload/$file" >> "$GITHUB_OUTPUT"
+          echo "sha=$(cut -d' ' -f1 SHA256)" >> "$GITHUB_OUTPUT"
+
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="android-v${{ steps.apk.outputs.version }}"
+          gh release delete "$tag" --repo "$GITHUB_REPOSITORY" --cleanup-tag -y || true
+          printf '%s\n\n%s\n\nSHA-256: %s\n' \
+            'For Android 8 and later (checking images needs Android 11 or later). Download the .apk on your phone and open it. If Android asks, allow installs from your browser or Files app.' \
+            'After installing, open Xclude and tap Turn on Xclude. If the switch in Accessibility is greyed out, open App info for Xclude, tap the menu at the top right, choose Allow restricted settings, and try again.' \
+            "${{ steps.apk.outputs.sha }}" > notes.md
+          gh release create "$tag" "${{ steps.apk.outputs.file }}" \
+            --repo "$GITHUB_REPOSITORY" --target main \
+            --title "Xclude for Android ${{ steps.apk.outputs.version }}" \
+            --notes-file notes.md \
+            --latest=false
+
+      - name: Delete the upload branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/$GITHUB_REF_NAME"
