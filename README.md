@@ -1,6 +1,6 @@
-# Blinkward website
+# Xclude website
 
-The landing page for Blinkward (the Windows app built from `cdJohnEl/nsfw-ban`), served by GitHub Pages.
+The landing page for Xclude (the Windows app built from `cdJohnEl/nsfw-ban`), served by GitHub Pages.
 
 * `index.html` is the whole site. The Download buttons point at the newest `.exe` on this repo's Releases, and the page shows the live download total.
 * To publish a new version: create a Release here and attach the installer `.exe`. The site picks it up automatically.

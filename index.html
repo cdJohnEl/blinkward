@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Blinkward: explicit content, closed in a blink</title>
-<meta name="description" content="Blinkward is a free Windows app that spots explicit images and words on your screen and closes them in under three seconds. It runs offline, so nothing leaves your PC.">
-<meta property="og:title" content="Blinkward: explicit content, closed in a blink">
-<meta property="og:description" content="A free Windows tray app that closes explicit images and text in under three seconds. Offline and private.">
+<title>Xclude: free help to quit porn on Windows</title>
+<meta name="description" content="Xclude is a free Windows app for people who want to quit porn. It spots explicit images and text on your screen and closes them in under three seconds. No account, no subscription, nothing leaves your PC.">
+<meta property="og:title" content="Xclude: free help to quit porn">
+<meta property="og:description" content="Free forever. Xclude closes porn on your screen in under three seconds, so you don't have to win every urge alone.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0B1220">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -152,21 +152,29 @@ footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-s
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 footer a{color:var(--muted)}
 </style>
+<style>
+.note{display:block;margin-top:6px;font-size:14px;color:var(--muted);opacity:.85}
+.quote{margin:40px 0 0;padding:28px 30px;border-left:3px solid var(--accent);background:var(--card);border-radius:0 14px 14px 0;max-width:760px}
+.quote p{margin:0;font:500 22px/1.45 var(--serif);letter-spacing:-.01em}
+.price{display:flex;align-items:baseline;gap:10px;margin-top:28px}
+.price b{font:650 64px/1 var(--serif);color:var(--accent)}
+.price span{color:var(--muted)}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="Blinkward home">
-      <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#131E33"/><path d="M10 34c6-9 13.5-13.5 22-13.5S48 25 54 34" fill="none" stroke="#5EEAD4" stroke-width="5" stroke-linecap="round"/><path d="M14 36c5 5 11 7.5 18 7.5S45 41 50 36" fill="none" stroke="#5EEAD4" stroke-width="5" stroke-linecap="round" opacity=".45"/></svg>
-      Blinkward
+    <a class="brand" href="#top" aria-label="Xclude home">
+      <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#131E33"/><path d="M21 21l22 22" stroke="#5EEAD4" stroke-width="7" stroke-linecap="round"/><path d="M43 21L21 43" stroke="#5EEAD4" stroke-width="7" stroke-linecap="round" opacity=".45"/></svg>
+      Xclude
     </a>
     <nav aria-label="Main">
       <ul>
         <li><a href="#how">How it works</a></li>
+        <li><a href="#free">Free</a></li>
         <li><a href="#privacy">Privacy</a></li>
-        <li><a href="#install">Install</a></li>
         <li><a href="#faq">FAQ</a></li>
       </ul>
     </nav>
@@ -178,25 +186,25 @@ footer a{color:var(--muted)}
   <section class="hero" id="top" style="border-top:0">
     <div class="wrap">
       <div>
-        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Free for Windows 10 and 11 <span class="soon">Android coming soon</span></p>
-        <h1>Explicit content, closed <em>in a blink.</em></h1>
-        <p class="lede">Blinkward sits quietly in your Windows tray and watches your screen. When an explicit image or phrase shows up, it closes that tab or window in under three seconds. It runs entirely on your PC, so nothing you see ever leaves it.</p>
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Free forever, for Windows 10 and 11 <span class="soon">Android coming soon</span></p>
+        <h1>You've decided to quit. <em>Let Xclude hold the line.</em></h1>
+        <p class="lede">Xclude runs quietly on your PC. The moment porn shows up on your screen, as a picture, a video or explicit text, it closes it in under three seconds. You don't have to win every urge on your own anymore.</p>
         <div class="cta-row">
           <a class="btn btn-primary js-download" href="https://github.com/cdJohnEl/blinkward/releases/latest">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
-            Download for Windows
+            Download free for Windows
           </a>
           <a class="btn btn-ghost" href="#how">See how it works</a>
         </div>
         <div class="meta">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>No subscription</span>
           <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>No account</span>
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Works offline</span>
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>No admin rights needed</span>
-          <span class="js-count-wrap" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span class="count js-count"></span>&nbsp;downloads</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Nothing leaves your PC</span>
+          <span class="js-count-wrap" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span class="count js-count"></span><span class="js-count-label">downloads</span></span>
         </div>
       </div>
 
-      <div class="demo" role="img" aria-label="Animation: a browser window shows a blurred explicit image, Blinkward scans it, closes the window and shows a notice that says Closed in 1.8 seconds.">
+      <div class="demo" role="img" aria-label="Animation: a browser window shows a blurred explicit image, Xclude scans it, closes the window and shows a notice that says it closed a browser tab 1.8 seconds after the image appeared.">
         <div class="win">
           <div class="win-bar"><i></i><i></i><i></i><b></b></div>
           <div class="win-body">
@@ -212,22 +220,30 @@ footer a{color:var(--muted)}
           <span><strong>Closed a browser tab</strong><small>Explicit image, 1.8 s after it appeared</small></span>
         </div>
         <div class="tray" aria-hidden="true">
-          <svg viewBox="0 0 64 64"><path d="M10 34c6-9 13.5-13.5 22-13.5S48 25 54 34" fill="none" stroke="#5EEAD4" stroke-width="6" stroke-linecap="round"/><path d="M14 36c5 5 11 7.5 18 7.5S45 41 50 36" fill="none" stroke="#5EEAD4" stroke-width="6" stroke-linecap="round" opacity=".45"/></svg>
+          <svg viewBox="0 0 64 64"><path d="M21 21l22 22" stroke="#5EEAD4" stroke-width="8" stroke-linecap="round"/><path d="M43 21L21 43" stroke="#5EEAD4" stroke-width="8" stroke-linecap="round" opacity=".45"/></svg>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section id="why">
+    <div class="wrap">
+      <p class="kicker">Why willpower keeps losing</p>
+      <h2>Urges don't wait for a good moment.</h2>
+      <p class="sub">They show up at 1 a.m., after a rough day, or in a video you never searched for. In those few seconds, choosing not to click is the hardest decision there is. Xclude makes that decision for you, before the urge wins the argument.</p>
+      <blockquote class="quote"><p>Wanting to stop and not being able to doesn't make you weak. It makes you human. Xclude just takes the moment of choice off your plate.</p></blockquote>
     </div>
   </section>
 
   <section id="how">
     <div class="wrap">
       <p class="kicker">How it works</p>
-      <h2>You don't have to catch it. Blinkward does.</h2>
-      <p class="sub">Willpower works until a thumbnail ambushes you at 1 a.m. Blinkward is the safety net that never gets tired, distracted or talked out of it.</p>
+      <h2>Set it up once. It does the work from then on.</h2>
       <div class="steps">
         <div class="step">
           <span class="n">1</span>
           <h3>It watches</h3>
-          <p>Several times a second, Blinkward looks at every monitor you have plugged in. It reads the pictures and the words, the way you would.</p>
+          <p>Several times a second, Xclude looks at every monitor you have plugged in. It reads the pictures and the words, the way you would.</p>
         </div>
         <div class="step">
           <span class="n">2</span>
@@ -243,25 +259,36 @@ footer a{color:var(--muted)}
     </div>
   </section>
 
+  <section id="free">
+    <div class="wrap split">
+      <div>
+        <p class="kicker">Free</p>
+        <h2>Help to quit shouldn't come with a monthly bill.</h2>
+        <p class="sub">Most well-known blockers charge a subscription. That price shouldn't decide who gets help. Xclude is free, and it stays free.</p>
+        <div class="price"><b>$0</b><span>today, next month and every month after</span></div>
+      </div>
+      <ul class="list">
+        <li class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>Not a free trial</b><span>There's no countdown and no card to enter. Every feature works from day one.</span></div></li>
+        <li class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>No paid tier hiding the good parts</b><span>Image detection, text detection and every setting are all included.</span></div></li>
+        <li class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>No ads</b><span>Nothing in the app tries to sell you anything.</span></div></li>
+      </ul>
+    </div>
+  </section>
+
   <section id="features">
     <div class="wrap">
       <p class="kicker">What you get</p>
       <h2>Small in the tray. Thorough on screen.</h2>
       <div class="grid">
         <div class="feat">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-          <h3>Private by design</h3>
-          <p>Screens are checked in memory and thrown away. Nothing is uploaded and no internet connection is used.</p>
-        </div>
-        <div class="feat">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="13" height="10" rx="1.5"/><rect x="11" y="9" width="11" height="9" rx="1.5"/><path d="M6 20h6"/></svg>
           <h3>Every monitor</h3>
-          <p>A second screen is not a blind spot. Each display is scanned on every pass.</p>
+          <p>A second screen is not a loophole. Each display is scanned on every pass.</p>
         </div>
         <div class="feat">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V5h16v2"/><path d="M9 19h6"/><path d="M12 5v14"/></svg>
           <h3>Reads text too</h3>
-          <p>Explicit titles, captions and search results get caught, not only pictures.</p>
+          <p>Explicit titles, captions and search results get closed, not only pictures.</p>
         </div>
         <div class="feat">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
@@ -269,14 +296,19 @@ footer a{color:var(--muted)}
           <p>It checks which window is focused before it acts, so a keystroke never lands in the wrong app.</p>
         </div>
         <div class="feat">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-7"/><path d="M4 10V3"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M20 21v-5"/><path d="M20 12V3"/><path d="M2 14h4"/><path d="M10 8h4"/><path d="M18 16h4"/></svg>
-          <h3>Tune it your way</h3>
-          <p>Set how strict it is and how often it scans, keep chosen apps off-limits, or pause it with a double-click on the tray icon.</p>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <h3>On before your first tab</h3>
+          <p>Turn on Start with Windows and Xclude is already watching when you sign in.</p>
         </div>
         <div class="feat">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-          <h3>On from the moment you sign in</h3>
-          <p>Turn on Start with Windows and it is guarding before your first tab opens.</p>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-7"/><path d="M4 10V3"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M20 21v-5"/><path d="M20 12V3"/><path d="M2 14h4"/><path d="M10 8h4"/><path d="M18 16h4"/></svg>
+          <h3>Tune it your way</h3>
+          <p>Set how strict it is and how often it scans, and keep chosen apps off-limits.</p>
+        </div>
+        <div class="feat">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l20 20"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><path d="M5 12.6a10 10 0 0 1 5.2-2.8"/><path d="M19 12.6a10 10 0 0 0-2.4-1.8"/><path d="M12 20h.01"/></svg>
+          <h3>Works offline</h3>
+          <p>No internet needed, ever. The detection runs on your own machine.</p>
         </div>
       </div>
     </div>
@@ -285,15 +317,15 @@ footer a{color:var(--muted)}
   <section id="privacy">
     <div class="wrap split">
       <div>
-        <p class="kicker">Privacy</p>
-        <h2>A filter that watches your screen should never report on it.</h2>
-        <p class="sub">So Blinkward doesn't. There is no server behind it, no account and no upload. If you unplug your internet, it works exactly the same.</p>
+        <p class="kicker">Private</p>
+        <h2>This stays between you and your PC.</h2>
+        <p class="sub">No account, no reports, no one notified. Xclude doesn't send anything anywhere. If you unplug your internet, it works exactly the same.</p>
       </div>
       <ul class="list">
         <li class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>Everything runs on your PC</b><span>Both models ship inside the installer, so nothing downloads later.</span></div></li>
-        <li class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>Its own log is redacted</b><span>Matched words appear as p****** so the log can't become the problem.</span></div></li>
+        <li class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>Its own log is redacted</b><span>Matched words appear as p****** so the log can't become a trigger.</span></div></li>
         <li class="no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg><div><b>No screenshots kept</b><span>What it sees is checked and discarded within the same second, unless you switch on saving blocks yourself.</span></div></li>
-        <li class="no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg><div><b>No tracking, no telemetry</b><span>Blinkward never phones home. Not once.</span></div></li>
+        <li class="no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg><div><b>No tracking, no telemetry</b><span>Xclude never phones home. Not once.</span></div></li>
       </ul>
     </div>
   </section>
@@ -303,9 +335,9 @@ footer a{color:var(--muted)}
       <p class="kicker">Install</p>
       <h2>Running in about two minutes.</h2>
       <ol class="install">
-        <li><b>Download the installer.</b><span>It's large, about <span class="js-size">350 MB</span>, because the detection models are inside it. That's what lets it work offline.</span></li>
+        <li><b>Download the installer.</b><span>It's large, about <span class="js-size">324 MB</span>, because the detection models are inside it. That's what lets it work offline.</span></li>
         <li><b>Open it. If Windows shows "Windows protected your PC", choose More info, then Run anyway.</b><span>Windows shows this for new apps that haven't built a reputation yet.</span></li>
-        <li><b>Click through the setup.</b><span>It installs for your account only, so no administrator password is needed. Tick "Start when I sign in" to keep it on.</span></li>
+        <li><b>Click through the setup.</b><span>It installs for your account only, so no administrator password is needed. Tick "Start when I sign in" so it's always on.</span><span class="note">The setup window still shows the app's earlier name, Shieldly. The next update will say Xclude.</span></li>
         <li><b>Look for the shield in your tray.</b><span>It turns amber while the models load (10 to 40 seconds), then red once it's watching. Right-click it for Settings, Pause and Quit.</span></li>
       </ol>
     </div>
@@ -316,11 +348,13 @@ footer a{color:var(--muted)}
       <p class="kicker">Questions</p>
       <h2>Before you install.</h2>
       <div class="faq">
-        <details><summary>Is it really free?</summary><p>Yes. There is no trial, no subscription and no upsell inside the app.</p></details>
-        <details><summary>Will it close things it shouldn't?</summary><p>It's tuned to stay out of your way. Single words that show up in everyday places, like "sex" on a form or "escort" in a car name, only count inside clearly explicit phrases. Code editors, terminals and Task Manager are left alone. If something is too strict for you, lower the strictness in Settings.</p></details>
+        <details><summary>Is it really free forever?</summary><p>Yes. No trial, no subscription, no ads and no paid version. It was made for people who can't or don't want to pay for a blocker.</p></details>
+        <details><summary>Will anyone know I installed it?</summary><p>Not from Xclude. It has no account, sends no reports and tells no one anything. On your PC it shows up only as a small icon in the tray and an entry in the Start menu.</p></details>
+        <details><summary>What if I slip?</summary><p>Then you slip, and you keep going. Xclude doesn't count streaks, keep score or judge. It just keeps closing what you asked it to close.</p></details>
+        <details><summary>Can I turn it off?</summary><p>Yes. Double-click the tray icon to pause it, or choose Quit. It's your PC. If you'd like it harder to switch off in a weak moment, turn on Start with Windows so it's back every time you sign in, or ask someone you trust to set it up with you.</p></details>
+        <details><summary>Will it close things it shouldn't?</summary><p>It's tuned to stay out of your way. Words that show up in everyday places, like "sex" on a form or "escort" in a car name, only count inside clearly explicit phrases. Code editors, terminals and Task Manager are left alone. If it's too strict for you, lower the strictness in Settings.</p></details>
         <details><summary>Does it slow my PC down?</summary><p>It uses some processor time while it scans, a bit like a video call running in the background. You can raise the time between scans in Settings if you'd like it lighter.</p></details>
-        <details><summary>Can I turn it off?</summary><p>Yes. Double-click the tray icon to pause and resume, or choose Quit. It's your PC and your call. If you want help staying on track, ask someone you trust to set it up with you.</p></details>
-        <details><summary>Is there a phone version?</summary><p>An Android version is coming soon. For now, Blinkward runs on Windows 10 and 11 on 64-bit PCs.</p></details>
+        <details><summary>Is there a phone version?</summary><p>An Android version is coming soon. For now, Xclude runs on Windows 10 and 11 on 64-bit PCs.</p></details>
         <details><summary>How do I uninstall it?</summary><p>Open Settings, then Apps, find it in the list and choose Uninstall. It removes itself and its start-up entry.</p></details>
       </div>
     </div>
@@ -328,12 +362,12 @@ footer a{color:var(--muted)}
 
   <section class="final">
     <div class="wrap">
-      <h2>Close it before it's on your mind.</h2>
-      <p class="sub">Install Blinkward tonight and let the next surprise close itself.</p>
+      <h2>Your next urge doesn't have to be a fight.</h2>
+      <p class="sub">Install Xclude tonight. It's free, it's private, and it's on your side.</p>
       <div class="cta-row">
         <a class="btn btn-primary js-download" href="https://github.com/cdJohnEl/blinkward/releases/latest">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
-          Download for Windows
+          Download free for Windows
         </a>
       </div>
       <div class="meta"><span class="js-version">Windows 10 and 11, 64-bit</span><span>Android coming soon</span></div>
@@ -343,7 +377,7 @@ footer a{color:var(--muted)}
 
 <footer>
   <div class="wrap">
-    <span>Blinkward. Made to keep your screen yours.</span>
+    <span>Xclude. Free, private help to quit porn.</span>
     <a href="https://github.com/cdJohnEl/blinkward/releases">All versions</a>
   </div>
 </footer>
@@ -372,6 +406,7 @@ footer a{color:var(--muted)}
       }
       if (total > 0) {
         document.querySelector(".js-count").textContent = total.toLocaleString();
+        document.querySelector(".js-count-label").textContent = total === 1 ? "download" : "downloads";
         document.querySelector(".js-count-wrap").hidden = false;
       }
     })
