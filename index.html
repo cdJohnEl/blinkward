@@ -55,6 +55,7 @@ header.nav{position:sticky;top:0;z-index:5;background:rgba(11,18,32,.82);backdro
 .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
 @media (max-width:920px){.hero .wrap{grid-template-columns:1fr}.hero{padding-top:56px}}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:20px}
+.soon{margin-left:6px;padding:4px 10px;border-radius:999px;border:1px solid rgba(94,234,212,.35);color:var(--fg);font-size:11.5px;letter-spacing:.05em}
 .eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(94,234,212,.18)}
 h1,h2,h3{font-family:var(--serif);font-weight:650;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
 h1{font-size:clamp(42px,6vw,68px)}
@@ -177,7 +178,7 @@ footer a{color:var(--muted)}
   <section class="hero" id="top" style="border-top:0">
     <div class="wrap">
       <div>
-        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Free for Windows 10 and 11</p>
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Free for Windows 10 and 11 <span class="soon">Android coming soon</span></p>
         <h1>Explicit content, closed <em>in a blink.</em></h1>
         <p class="lede">Blinkward sits quietly in your Windows tray and watches your screen. When an explicit image or phrase shows up, it closes that tab or window in under three seconds. It runs entirely on your PC, so nothing you see ever leaves it.</p>
         <div class="cta-row">
@@ -319,7 +320,7 @@ footer a{color:var(--muted)}
         <details><summary>Will it close things it shouldn't?</summary><p>It's tuned to stay out of your way. Single words that show up in everyday places, like "sex" on a form or "escort" in a car name, only count inside clearly explicit phrases. Code editors, terminals and Task Manager are left alone. If something is too strict for you, lower the strictness in Settings.</p></details>
         <details><summary>Does it slow my PC down?</summary><p>It uses some processor time while it scans, a bit like a video call running in the background. You can raise the time between scans in Settings if you'd like it lighter.</p></details>
         <details><summary>Can I turn it off?</summary><p>Yes. Double-click the tray icon to pause and resume, or choose Quit. It's your PC and your call. If you want help staying on track, ask someone you trust to set it up with you.</p></details>
-        <details><summary>Does it work on Mac, phones or tablets?</summary><p>Not yet. Blinkward is for Windows 10 and 11 on 64-bit PCs.</p></details>
+        <details><summary>Is there a phone version?</summary><p>An Android version is coming soon. For now, Blinkward runs on Windows 10 and 11 on 64-bit PCs.</p></details>
         <details><summary>How do I uninstall it?</summary><p>Open Settings, then Apps, find it in the list and choose Uninstall. It removes itself and its start-up entry.</p></details>
       </div>
     </div>
@@ -335,7 +336,7 @@ footer a{color:var(--muted)}
           Download for Windows
         </a>
       </div>
-      <div class="meta"><span class="js-version">Windows 10 and 11, 64-bit</span></div>
+      <div class="meta"><span class="js-version">Windows 10 and 11, 64-bit</span><span>Android coming soon</span></div>
     </div>
   </section>
 </main>
