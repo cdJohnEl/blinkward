@@ -1,16 +1,20 @@
-# Xclude website
+# Xclude
 
-The landing page for Xclude (the Windows app built from `cdJohnEl/nsfw-ban`), served by GitHub Pages.
+Free, private help to quit porn on Windows. Xclude spots explicit images and text on your screen and closes them in under three seconds. It runs offline, with no account.
 
-* `index.html` is the whole site. The Download buttons point at the newest `.exe` on this repo's Releases, and the page shows the live download total.
-* To publish a new version: create a Release here and attach the installer `.exe`. The site picks it up automatically.
+**Website and download:** https://cdjohnel.github.io/xclude/
 
-## How many downloads?
+This repository holds the website (`index.html`, `privacy.html`) and publishes the installer as a GitHub Release.
 
-Every installer download is counted by GitHub. Check the total any time:
+## Publishing a new version
 
-```
-https://api.github.com/repos/cdJohnEl/xclude/releases
-```
+Push a branch named `upload/<version>` containing `installer-parts/` (the installer split into parts under 100 MB, plus `NAME` and `SHA256` files). The *Publish installer* workflow joins the parts, checks the SHA-256, creates the Release with the checksum in its notes, and deletes the branch. The website picks up the newest release automatically.
 
-Each `.exe` asset there has a `download_count`. The landing page adds them up and shows the total under the Download button.
+## Download count
+
+GitHub counts every installer download. The site doesn't show the number, but you can check it any time at
+https://api.github.com/repos/cdJohnEl/xclude/releases (look for `download_count` on each `.exe`).
+
+## Contact
+
+Chimdike John, easykelchimdikejohn@gmail.com

@@ -10,9 +10,7 @@
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#14100D">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
 :root{
   --bg:#14100D; --bg-2:#1A1511; --card:#221B16; --line:rgba(255,255,255,.08);
@@ -153,6 +151,14 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 footer a{color:var(--muted)}
 </style>
 <style>
+.maker p{margin:0 0 16px;color:var(--fg);font-size:17.5px}
+.maker .btn{margin-top:8px;font-weight:600;font-size:15px;word-break:break-all}
+code{font:600 13.5px/1.5 ui-monospace,Consolas,monospace;background:#332920;border:1px solid var(--line);border-radius:6px;padding:2px 6px}
+.sha{display:block;margin-top:10px;word-break:break-all;color:var(--fg)}
+.support{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:15px}
+.support p{margin:0;max-width:760px}
+.support a,footer a{color:var(--fg);text-underline-offset:3px}
+footer .links{display:flex;gap:20px}
 .note{display:block;margin-top:6px;font-size:14px;color:var(--muted);opacity:.85}
 .quote{margin:40px 0 0;padding:28px 30px;border-left:3px solid var(--accent);background:var(--card);border-radius:0 14px 14px 0;max-width:760px}
 .quote p{margin:0;font:500 22px/1.45 var(--serif);letter-spacing:-.01em}
@@ -175,6 +181,7 @@ footer a{color:var(--muted)}
         <li><a href="#how">How it works</a></li>
         <li><a href="#free">Free</a></li>
         <li><a href="#privacy">Privacy</a></li>
+        <li><a href="#maker">About</a></li>
         <li><a href="#faq">FAQ</a></li>
       </ul>
     </nav>
@@ -186,9 +193,9 @@ footer a{color:var(--muted)}
   <section class="hero" id="top" style="border-top:0">
     <div class="wrap">
       <div>
-        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Free forever, for Windows 10 and 11 <span class="soon">Android coming soon</span></p>
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Free forever, for Windows 10 and 11 PCs</p>
         <h1>You've decided to quit. <em>Let Xclude hold the line.</em></h1>
-        <p class="lede">Xclude runs quietly on your PC. The moment porn shows up on your screen, as a picture, a video or explicit text, it closes it in under three seconds. You don't have to win every urge on your own anymore.</p>
+        <p class="lede">Xclude runs quietly on your PC. The moment porn shows up on your screen, as a picture, a video or explicit text, it closes it in under three seconds. You don't have to win every urge on your own anymore. It protects this PC only, and it never keeps score.</p>
         <div class="cta-row">
           <a class="btn btn-primary js-download" href="https://github.com/cdJohnEl/xclude/releases/latest">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
@@ -200,7 +207,7 @@ footer a{color:var(--muted)}
           <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>No subscription</span>
           <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>No account</span>
           <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Nothing leaves your PC</span>
-          <span class="js-count-wrap" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span class="count js-count"></span><span class="js-count-label">downloads</span></span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>No streaks, no judging</span>
         </div>
       </div>
 
@@ -338,6 +345,7 @@ footer a{color:var(--muted)}
         <li><b>Download the installer.</b><span>It's large, about <span class="js-size">324 MB</span>, because the detection models are inside it. That's what lets it work offline.</span></li>
         <li><b>Open it. If Windows shows "Windows protected your PC", choose More info, then Run anyway.</b><span>Windows shows this for new apps that haven't built a reputation yet.</span></li>
         <li><b>Click through the setup.</b><span>It installs for your account only, so no administrator password is needed. Tick "Start when I sign in" so it's always on.</span><span class="note">The setup window still shows the app's earlier name, Shieldly. The next update will say Xclude.</span></li>
+        <li><b>Optional: check the file is genuine.</b><span>In PowerShell, run <code>Get-FileHash .\<span class="js-filename">Xclude-Setup-1.0.7.exe</span></code> in your Downloads folder. The result should match this SHA-256:</span><code class="sha js-sha">2df00622a0f818ee0905752bc254baed3bb755d264f8dde85a9f4e4ed0505198</code></li>
         <li><b>Look for the shield in your tray.</b><span>It turns amber while the models load (10 to 40 seconds), then red once it's watching. Right-click it for Settings, Pause and Quit.</span></li>
       </ol>
     </div>
@@ -354,8 +362,23 @@ footer a{color:var(--muted)}
         <details><summary>Can I turn it off?</summary><p>Yes. Double-click the tray icon to pause it, or choose Quit. It's your PC. If you'd like it harder to switch off in a weak moment, turn on Start with Windows so it's back every time you sign in, or ask someone you trust to set it up with you.</p></details>
         <details><summary>Will it close things it shouldn't?</summary><p>It's tuned to stay out of your way. Words that show up in everyday places, like "sex" on a form or "escort" in a car name, only count inside clearly explicit phrases. Code editors, terminals and Task Manager are left alone. If it's too strict for you, lower the strictness in Settings.</p></details>
         <details><summary>Does it slow my PC down?</summary><p>It uses some processor time while it scans, a bit like a video call running in the background. You can raise the time between scans in Settings if you'd like it lighter.</p></details>
-        <details><summary>Is there a phone version?</summary><p>An Android version is coming soon. For now, Xclude runs on Windows 10 and 11 on 64-bit PCs.</p></details>
+        <details><summary>Does it block things on my phone too?</summary><p>No. Xclude protects the Windows PC it's installed on, and nothing else. It doesn't block anything on your phone, tablet or other computers.</p></details>
         <details><summary>How do I uninstall it?</summary><p>Open Settings, then Apps, find it in the list and choose Uninstall. It removes itself and its start-up entry.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section id="maker">
+    <div class="wrap split">
+      <div>
+        <p class="kicker">Who made this</p>
+        <h2>Hi, I'm Chimdike John.</h2>
+        <p class="sub">I'm an independent developer, and I built Xclude on my own.</p>
+      </div>
+      <div class="maker">
+        <p>I made Xclude free because nobody should have to pay to break free from porn. The best-known blockers charge every month, and a lot of the people who need them most can't afford that. So I built one that costs nothing, asks for nothing and doesn't report on you.</p>
+        <p>There's no company behind it, no investors and nothing to sell. If you have a question, find a bug or just want to say it helped, email me.</p>
+        <a class="btn btn-ghost" href="mailto:easykelchimdikejohn@gmail.com">easykelchimdikejohn@gmail.com</a>
       </div>
     </div>
   </section>
@@ -370,21 +393,28 @@ footer a{color:var(--muted)}
           Download free for Windows
         </a>
       </div>
-      <div class="meta"><span class="js-version">Windows 10 and 11, 64-bit</span><span>Android coming soon</span></div>
+      <div class="meta"><span class="js-version">Windows 10 and 11, 64-bit</span></div>
     </div>
   </section>
 </main>
 
+<aside class="support" aria-label="Support">
+  <div class="wrap">
+    <p>Want to talk to a person, too? <a href="https://saa-recovery.org/" rel="noopener">Sex Addicts Anonymous</a> runs free support meetings, including online ones. If you're struggling more broadly, <a href="https://findahelpline.com/" rel="noopener">Find A Helpline</a> lists free, confidential helplines in over 100 countries.</p>
+  </div>
+</aside>
+
 <footer>
   <div class="wrap">
-    <span>Xclude. Free, private help to quit porn.</span>
-    <a href="https://github.com/cdJohnEl/xclude/releases">All versions</a>
+    <span>Xclude. Free, private help to quit porn. Made by Chimdike John.</span>
+    <span class="links"><a href="privacy.html">Privacy</a><a href="mailto:easykelchimdikejohn@gmail.com">Contact</a><a href="https://github.com/cdJohnEl/xclude/releases">All versions</a></span>
   </div>
 </footer>
 
 <script>
 (function(){
-  // Point every Download button at the newest .exe and show the live download count.
+  // Point every Download button at the newest .exe, and show its size and checksum.
+  // (GitHub still counts downloads; see README.)
   var REPO = "cdJohnEl/xclude";
   fetch("https://api.github.com/repos/" + REPO + "/releases?per_page=100")
     .then(function(r){ return r.ok ? r.json() : Promise.reject(r.status); })
@@ -394,7 +424,7 @@ footer a{color:var(--muted)}
         (rel.assets || []).forEach(function(a){
           if (/\.exe$/i.test(a.name)) {
             total += a.download_count;
-            if (!latest && !rel.draft && !rel.prerelease) latest = { asset: a, tag: rel.tag_name };
+            if (!latest && !rel.draft && !rel.prerelease) latest = { asset: a, tag: rel.tag_name, body: rel.body };
           }
         });
       });
@@ -402,12 +432,10 @@ footer a{color:var(--muted)}
         document.querySelectorAll(".js-download").forEach(function(el){ el.href = latest.asset.browser_download_url; });
         var mb = Math.round(latest.asset.size / 1048576);
         document.querySelectorAll(".js-size").forEach(function(el){ el.textContent = mb + " MB"; });
+        var m = /[a-f0-9]{64}/i.exec(latest.body || "");
+        if (m) document.querySelectorAll(".js-sha").forEach(function(el){ el.textContent = m[0].toLowerCase(); });
+        document.querySelectorAll(".js-filename").forEach(function(el){ el.textContent = latest.asset.name; });
         document.querySelectorAll(".js-version").forEach(function(el){ el.textContent = "Version " + latest.tag.replace(/^v/, "") + " · " + mb + " MB · Windows 10 and 11, 64-bit"; });
-      }
-      if (total > 0) {
-        document.querySelector(".js-count").textContent = total.toLocaleString();
-        document.querySelector(".js-count-label").textContent = total === 1 ? "download" : "downloads";
-        document.querySelector(".js-count-wrap").hidden = false;
       }
     })
     .catch(function(){ /* Buttons keep pointing at the Releases page. */ });

@@ -38,7 +38,9 @@ jobs:
           gh release create "v${{ steps.join.outputs.version }}" "${{ steps.join.outputs.file }}" \
             --repo "$GITHUB_REPOSITORY" --target main \
             --title "Xclude ${{ steps.join.outputs.version }}" \
-            --notes "For Windows 10 and 11, 64-bit. Download the .exe below and run it. If Windows shows \"Windows protected your PC\", choose More info, then Run anyway." \
+            --notes "For Windows 10 and 11, 64-bit. Download the .exe below and run it. If Windows shows \"Windows protected your PC\", choose More info, then Run anyway.
+
+SHA-256: $(cat installer-parts/SHA256)" \
             --latest
 
       - name: Delete the upload branch
