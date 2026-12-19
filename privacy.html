@@ -205,6 +205,8 @@ footer .links{display:flex;gap:20px}
     <li><strong>No internet permission.</strong> The Android app doesn't ask Android for internet access at all, so it can't send anything, even if it wanted to. You can check this under App info, Permissions.</li>
     <li><strong>Accessibility, used only on the phone.</strong> Xclude uses Android's accessibility service to read the words apps show, take a screenshot about once a second and press Back or Home. Screenshots are checked in memory and thrown away. None are saved.</li>
     <li><strong>A short history stays on the phone.</strong> For each close it keeps the time, the app's name and whether it was an image or words. Never the words themselves, a picture or a web address. Delete it from History and wiping data in the app.</li>
+    <li><strong>A small technical log stays on the phone too.</strong> It notes when the guard started and stopped, memory warnings, how long a check took and any errors, so a problem can be found. Never what was on screen. It leaves the phone only if you tap Share diagnostics yourself, and History and wiping data deletes it.</li>
+    <li><strong>Battery permission.</strong> Xclude can ask Android to leave it running in the background, because phones that stop it to save battery also stop it watching.</li>
     <li><strong>No backups.</strong> Settings and history are kept out of Google's cloud backup and device transfer.</li>
     <li><strong>Uninstalling removes everything</strong> the app kept.</li>
   </ul>
