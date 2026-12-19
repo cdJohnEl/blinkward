@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blinkward: explicit content, closed in a blink</title>
+<meta name="description" content="Blinkward is a free Windows app that spots explicit images and words on your screen and closes them in under three seconds. It runs offline, so nothing leaves your PC.">
+<meta property="og:title" content="Blinkward: explicit content, closed in a blink">
+<meta property="og:description" content="A free Windows tray app that closes explicit images and text in under three seconds. Offline and private.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0B1220">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0B1220; --bg-2:#0F1829; --card:#131E33; --line:rgba(255,255,255,.08);
+  --fg:#F1F5F9; --muted:#9AA8BC; --accent:#5EEAD4; --accent-ink:#04201C; --danger:#F87171;
+  --radius:18px; --max:1120px;
+  --serif:"Fraunces",Georgia,serif; --sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img,svg{display:block}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--accent);color:var(--accent-ink);padding:8px 14px;border-radius:8px;z-index:10}
+.skip:focus{left:8px}
+
+/* nav */
+header.nav{position:sticky;top:0;z-index:5;background:rgba(11,18,32,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:650 20px/1 var(--serif);letter-spacing:-.01em}
+.nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+.nav ul a{text-decoration:none;color:var(--muted);font-weight:500;font-size:15px;transition:color .2s}
+.nav ul a:hover{color:var(--fg)}
+@media (max-width:760px){.nav ul{display:none}}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font:700 16px/1 var(--sans);text-decoration:none;cursor:pointer;border:0;transition:transform .15s ease,background .2s,box-shadow .2s}
+.btn-primary{background:var(--accent);color:var(--accent-ink);box-shadow:0 8px 30px -8px rgba(94,234,212,.55)}
+.btn-primary:hover{background:#7FF0DF;transform:translateY(-1px)}
+.btn-primary:active{transform:translateY(0)}
+.btn-ghost{color:var(--fg);border:1px solid var(--line);background:transparent}
+.btn-ghost:hover{background:rgba(255,255,255,.05)}
+.btn-sm{min-height:40px;padding:0 16px;font-size:14px}
+
+/* hero */
+.hero{padding:88px 0 72px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-30% -10% auto auto;width:720px;height:720px;background:radial-gradient(closest-side,rgba(94,234,212,.14),transparent);pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+@media (max-width:920px){.hero .wrap{grid-template-columns:1fr}.hero{padding-top:56px}}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:20px}
+.eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(94,234,212,.18)}
+h1,h2,h3{font-family:var(--serif);font-weight:650;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(42px,6vw,68px)}
+h1 em{font-style:italic;color:var(--accent);font-weight:500}
+.lede{font-size:19px;color:var(--muted);max-width:34em;margin:22px 0 32px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;color:var(--muted);font-size:14px}
+.meta span{display:inline-flex;align-items:center;gap:6px}
+.meta svg{width:16px;height:16px;color:var(--accent)}
+.count{font-variant-numeric:tabular-nums;color:var(--fg);font-weight:600}
+
+/* demo */
+.demo{position:relative;aspect-ratio:4/3.1;border-radius:22px;background:linear-gradient(180deg,#16233D,#0F1829);border:1px solid var(--line);box-shadow:0 40px 80px -30px rgba(0,0,0,.7);padding:18px}
+.win{position:absolute;inset:18px 18px 64px;border-radius:14px;background:#1B2945;border:1px solid var(--line);overflow:hidden;transform-origin:50% 100%;animation:win 6s infinite}
+.win-bar{height:34px;display:flex;align-items:center;gap:6px;padding:0 12px;background:#14203A;border-bottom:1px solid var(--line)}
+.win-bar i{width:10px;height:10px;border-radius:50%;background:#2B3A5A}
+.win-bar b{margin-left:10px;height:16px;flex:1;max-width:220px;border-radius:6px;background:#22314F}
+.win-body{position:absolute;inset:34px 0 0;padding:18px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.blk{border-radius:10px;background:#243557}
+.blk.hot{grid-row:span 2;background:linear-gradient(135deg,#7A3A52,#C2697A);filter:blur(10px);opacity:.9}
+.line{height:12px;border-radius:6px;background:#2A3C60}
+.scan{position:absolute;left:0;right:0;height:2px;background:var(--accent);box-shadow:0 0 18px 4px rgba(94,234,212,.5);top:34px;animation:scan 6s infinite}
+.lid{position:absolute;left:0;right:0;top:0;height:0;background:var(--bg);animation:lid 6s infinite}
+.tray{position:absolute;left:18px;right:18px;bottom:14px;height:36px;border-radius:10px;background:#0C1424;border:1px solid var(--line);display:flex;align-items:center;justify-content:flex-end;padding:0 10px;gap:10px}
+.tray svg{width:22px;height:22px}
+.toast{position:absolute;right:18px;bottom:62px;background:#0C1424;border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;gap:10px;align-items:center;font-size:14px;opacity:0;transform:translateY(8px);animation:toast 6s infinite}
+.toast strong{display:block;font-size:14px}
+.toast small{color:var(--muted);font-size:12.5px}
+.toast .tick{width:28px;height:28px;border-radius:50%;background:rgba(94,234,212,.15);display:grid;place-items:center;color:var(--accent);flex:none}
+@keyframes scan{0%{top:34px;opacity:0}6%{opacity:1}38%{top:calc(100% - 4px);opacity:1}42%,100%{opacity:0;top:calc(100% - 4px)}}
+@keyframes lid{0%,42%{height:0}50%{height:100%}88%{height:100%}96%,100%{height:0}}
+@keyframes win{0%,42%{transform:none;opacity:1}52%,88%{transform:scaleY(.02);opacity:0}96%,100%{transform:none;opacity:1}}
+@keyframes toast{0%,48%{opacity:0;transform:translateY(8px)}54%,84%{opacity:1;transform:none}92%,100%{opacity:0;transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){
+  .win,.scan,.lid,.toast{animation:none}
+  .scan,.lid{display:none}
+  .toast{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+
+/* sections */
+section{padding:96px 0;border-top:1px solid var(--line)}
+.kicker{color:var(--accent);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:0 0 14px}
+h2{font-size:clamp(32px,4.2vw,46px);max-width:18em}
+.sub{color:var(--muted);font-size:18px;max-width:38em;margin:18px 0 0}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px;counter-reset:s}
+@media (max-width:860px){.steps{grid-template-columns:1fr}}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+.step .n{font:600 14px/1 var(--sans);color:var(--accent);display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid rgba(94,234,212,.35);margin-bottom:18px}
+.step h3{font-size:22px;margin-bottom:10px}
+.step p{color:var(--muted);margin:0}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-top:48px}
+@media (max-width:860px){.grid{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.grid{grid-template-columns:1fr}}
+.feat{background:var(--bg-2);padding:28px}
+.feat svg{width:26px;height:26px;color:var(--accent);margin-bottom:16px}
+.feat h3{font:700 17px/1.3 var(--sans);letter-spacing:0;margin-bottom:8px}
+.feat p{color:var(--muted);margin:0;font-size:15.5px}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+@media (max-width:860px){.split{grid-template-columns:1fr}}
+.list{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.list li{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.list svg{width:22px;height:22px;flex:none;margin-top:2px}
+.list .yes svg{color:var(--accent)}
+.list .no svg{color:var(--danger)}
+.list b{display:block;margin-bottom:2px}
+.list span{color:var(--muted);font-size:15.5px}
+
+.install{counter-reset:i;list-style:none;padding:0;margin:40px 0 0;display:grid;gap:14px;max-width:760px}
+.install li{counter-increment:i;position:relative;padding:18px 20px 18px 64px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.install li::before{content:counter(i);position:absolute;left:20px;top:17px;width:30px;height:30px;border-radius:50%;background:rgba(94,234,212,.12);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:14px}
+.install b{display:block}
+.install span{color:var(--muted);font-size:15.5px}
+kbd{font:600 13px/1 var(--sans);background:#22314F;border:1px solid var(--line);border-radius:6px;padding:3px 7px}
+
+.faq{max-width:780px;margin-top:40px;display:grid;gap:12px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 20px}
+summary{cursor:pointer;list-style:none;padding:20px 30px 20px 0;font-weight:600;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:4px;top:50%;width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translateY(-70%) rotate(45deg);transition:transform .2s}
+details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+details p{margin:0 0 20px;color:var(--muted)}
+
+.final{text-align:center}
+.final h2{margin:0 auto}
+.final .sub{margin:18px auto 32px}
+.final .cta-row{justify-content:center}
+.final .meta{justify-content:center}
+
+footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer a{color:var(--muted)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Blinkward home">
+      <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#131E33"/><path d="M10 34c6-9 13.5-13.5 22-13.5S48 25 54 34" fill="none" stroke="#5EEAD4" stroke-width="5" stroke-linecap="round"/><path d="M14 36c5 5 11 7.5 18 7.5S45 41 50 36" fill="none" stroke="#5EEAD4" stroke-width="5" stroke-linecap="round" opacity=".45"/></svg>
+      Blinkward
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#privacy">Privacy</a></li>
+        <li><a href="#install">Install</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-primary btn-sm js-download" href="https://github.com/cdJohnEl/blinkward/releases/latest">Download</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" style="border-top:0">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Free for Windows 10 and 11</p>
+        <h1>Explicit content, closed <em>in a blink.</em></h1>
+        <p class="lede">Blinkward sits quietly in your Windows tray and watches your screen. When an explicit image or phrase shows up, it closes that tab or window in under three seconds. It runs entirely on your PC, so nothing you see ever leaves it.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary js-download" href="https://github.com/cdJohnEl/blinkward/releases/latest">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+            Download for Windows
+          </a>
+          <a class="btn btn-ghost" href="#how">See how it works</a>
+        </div>
+        <div class="meta">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>No account</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Works offline</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>No admin rights needed</span>
+          <span class="js-count-wrap" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span class="count js-count"></span>&nbsp;downloads</span>
+        </div>
+      </div>
+
+      <div class="demo" role="img" aria-label="Animation: a browser window shows a blurred explicit image, Blinkward scans it, closes the window and shows a notice that says Closed in 1.8 seconds.">
+        <div class="win">
+          <div class="win-bar"><i></i><i></i><i></i><b></b></div>
+          <div class="win-body">
+            <div class="blk hot"></div>
+            <div class="line" style="width:90%"></div>
+            <div class="line" style="width:70%"></div>
+            <div class="blk"></div>
+          </div>
+          <div class="scan"></div>
+        </div>
+        <div class="toast" aria-hidden="true">
+          <span class="tick"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+          <span><strong>Closed a browser tab</strong><small>Explicit image, 1.8 s after it appeared</small></span>
+        </div>
+        <div class="tray" aria-hidden="true">
+          <svg viewBox="0 0 64 64"><path d="M10 34c6-9 13.5-13.5 22-13.5S48 25 54 34" fill="none" stroke="#5EEAD4" stroke-width="6" stroke-linecap="round"/><path d="M14 36c5 5 11 7.5 18 7.5S45 41 50 36" fill="none" stroke="#5EEAD4" stroke-width="6" stroke-linecap="round" opacity=".45"/></svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <p class="kicker">How it works</p>
+      <h2>You don't have to catch it. Blinkward does.</h2>
+      <p class="sub">Willpower works until a thumbnail ambushes you at 1 a.m. Blinkward is the safety net that never gets tired, distracted or talked out of it.</p>
+      <div class="steps">
+        <div class="step">
+          <span class="n">1</span>
+          <h3>It watches</h3>
+          <p>Several times a second, Blinkward looks at every monitor you have plugged in. It reads the pictures and the words, the way you would.</p>
+        </div>
+        <div class="step">
+          <span class="n">2</span>
+          <h3>It recognises</h3>
+          <p>Two models run on your own PC: one trained on explicit images, one that reads text on screen. Ordinary words like "sex" on a school form don't set it off.</p>
+        </div>
+        <div class="step">
+          <span class="n">3</span>
+          <h3>It closes</h3>
+          <p>In a browser, it closes just that tab. Any other app gets a normal close, so you can still save your work. The whole thing takes under three seconds.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <p class="kicker">What you get</p>
+      <h2>Small in the tray. Thorough on screen.</h2>
+      <div class="grid">
+        <div class="feat">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <h3>Private by design</h3>
+          <p>Screens are checked in memory and thrown away. Nothing is uploaded and no internet connection is used.</p>
+        </div>
+        <div class="feat">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="13" height="10" rx="1.5"/><rect x="11" y="9" width="11" height="9" rx="1.5"/><path d="M6 20h6"/></svg>
+          <h3>Every monitor</h3>
+          <p>A second screen is not a blind spot. Each display is scanned on every pass.</p>
+        </div>
+        <div class="feat">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V5h16v2"/><path d="M9 19h6"/><path d="M12 5v14"/></svg>
+          <h3>Reads text too</h3>
+          <p>Explicit titles, captions and search results get caught, not only pictures.</p>
+        </div>
+        <div class="feat">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+          <h3>Closes the right thing</h3>
+          <p>It checks which window is focused before it acts, so a keystroke never lands in the wrong app.</p>
+        </div>
+        <div class="feat">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-7"/><path d="M4 10V3"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M20 21v-5"/><path d="M20 12V3"/><path d="M2 14h4"/><path d="M10 8h4"/><path d="M18 16h4"/></svg>
+          <h3>Tune it your way</h3>
+          <p>Set how strict it is and how often it scans, keep chosen apps off-limits, or pause it with a double-click on the tray icon.</p>
+        </div>
+        <div class="feat">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <h3>On from the moment you sign in</h3>
+          <p>Turn on Start with Windows and it is guarding before your first tab opens.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="privacy">
+    <div class="wrap split">
+      <div>
+        <p class="kicker">Privacy</p>
+        <h2>A filter that watches your screen should never report on it.</h2>
+        <p class="sub">So Blinkward doesn't. There is no server behind it, no account and no upload. If you unplug your internet, it works exactly the same.</p>
+      </div>
+      <ul class="list">
+        <li class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>Everything runs on your PC</b><span>Both models ship inside the installer, so nothing downloads later.</span></div></li>
+        <li class="yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>Its own log is redacted</b><span>Matched words appear as p****** so the log can't become the problem.</span></div></li>
+        <li class="no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg><div><b>No screenshots kept</b><span>What it sees is checked and discarded within the same second, unless you switch on saving blocks yourself.</span></div></li>
+        <li class="no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg><div><b>No tracking, no telemetry</b><span>Blinkward never phones home. Not once.</span></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="install">
+    <div class="wrap">
+      <p class="kicker">Install</p>
+      <h2>Running in about two minutes.</h2>
+      <ol class="install">
+        <li><b>Download the installer.</b><span>It's large, about <span class="js-size">350 MB</span>, because the detection models are inside it. That's what lets it work offline.</span></li>
+        <li><b>Open it. If Windows shows "Windows protected your PC", choose More info, then Run anyway.</b><span>Windows shows this for new apps that haven't built a reputation yet.</span></li>
+        <li><b>Click through the setup.</b><span>It installs for your account only, so no administrator password is needed. Tick "Start when I sign in" to keep it on.</span></li>
+        <li><b>Look for the shield in your tray.</b><span>It turns amber while the models load (10 to 40 seconds), then red once it's watching. Right-click it for Settings, Pause and Quit.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <p class="kicker">Questions</p>
+      <h2>Before you install.</h2>
+      <div class="faq">
+        <details><summary>Is it really free?</summary><p>Yes. There is no trial, no subscription and no upsell inside the app.</p></details>
+        <details><summary>Will it close things it shouldn't?</summary><p>It's tuned to stay out of your way. Single words that show up in everyday places, like "sex" on a form or "escort" in a car name, only count inside clearly explicit phrases. Code editors, terminals and Task Manager are left alone. If something is too strict for you, lower the strictness in Settings.</p></details>
+        <details><summary>Does it slow my PC down?</summary><p>It uses some processor time while it scans, a bit like a video call running in the background. You can raise the time between scans in Settings if you'd like it lighter.</p></details>
+        <details><summary>Can I turn it off?</summary><p>Yes. Double-click the tray icon to pause and resume, or choose Quit. It's your PC and your call. If you want help staying on track, ask someone you trust to set it up with you.</p></details>
+        <details><summary>Does it work on Mac, phones or tablets?</summary><p>Not yet. Blinkward is for Windows 10 and 11 on 64-bit PCs.</p></details>
+        <details><summary>How do I uninstall it?</summary><p>Open Settings, then Apps, find it in the list and choose Uninstall. It removes itself and its start-up entry.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap">
+      <h2>Close it before it's on your mind.</h2>
+      <p class="sub">Install Blinkward tonight and let the next surprise close itself.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary js-download" href="https://github.com/cdJohnEl/blinkward/releases/latest">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+          Download for Windows
+        </a>
+      </div>
+      <div class="meta"><span class="js-version">Windows 10 and 11, 64-bit</span></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Blinkward. Made to keep your screen yours.</span>
+    <a href="https://github.com/cdJohnEl/blinkward/releases">All versions</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // Point every Download button at the newest .exe and show the live download count.
+  var REPO = "cdJohnEl/blinkward";
+  fetch("https://api.github.com/repos/" + REPO + "/releases?per_page=100")
+    .then(function(r){ return r.ok ? r.json() : Promise.reject(r.status); })
+    .then(function(releases){
+      var total = 0, latest = null;
+      releases.forEach(function(rel){
+        (rel.assets || []).forEach(function(a){
+          if (/\.exe$/i.test(a.name)) {
+            total += a.download_count;
+            if (!latest && !rel.draft && !rel.prerelease) latest = { asset: a, tag: rel.tag_name };
+          }
+        });
+      });
+      if (latest) {
+        document.querySelectorAll(".js-download").forEach(function(el){ el.href = latest.asset.browser_download_url; });
+        var mb = Math.round(latest.asset.size / 1048576);
+        document.querySelectorAll(".js-size").forEach(function(el){ el.textContent = mb + " MB"; });
+        document.querySelectorAll(".js-version").forEach(function(el){ el.textContent = "Version " + latest.tag.replace(/^v/, "") + " · " + mb + " MB · Windows 10 and 11, 64-bit"; });
+      }
+      if (total > 0) {
+        document.querySelector(".js-count").textContent = total.toLocaleString();
+        document.querySelector(".js-count-wrap").hidden = false;
+      }
+    })
+    .catch(function(){ /* Buttons keep pointing at the Releases page. */ });
+})();
+</script>
+</body>
+</html>
