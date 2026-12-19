@@ -186,7 +186,7 @@ footer .links{display:flex;gap:20px}
 </header>
 <main id="main" class="wrap doc">
   <h1>Privacy</h1>
-  <p>The short version: Xclude doesn't collect anything about you. It works without the internet, and nothing it sees leaves your PC.</p>
+  <p>The short version: Xclude doesn't collect anything about you. It works without the internet, and nothing it sees leaves your PC or phone.</p>
 
   <h2>The app</h2>
   <ul>
@@ -198,6 +198,15 @@ footer .links{display:flex;gap:20px}
     <li><strong>A small log file stays on your PC.</strong> It records when the app started, paused and closed something, with any matched words hidden (for example p******). It lives in your local app data folder. Choose Open log from the tray icon to see it, and delete it whenever you like.</li>
     <li><strong>Settings are saved on your PC</strong> in your user profile, so they're there next time you sign in.</li>
     <li><strong>Uninstalling removes the app</strong> and its start-up entry.</li>
+  </ul>
+
+  <h2>The Android app</h2>
+  <ul>
+    <li><strong>No internet permission.</strong> The Android app doesn't ask Android for internet access at all, so it can't send anything, even if it wanted to. You can check this under App info, Permissions.</li>
+    <li><strong>Accessibility, used only on the phone.</strong> Xclude uses Android's accessibility service to read the words apps show, take a screenshot about once a second and press Back or Home. Screenshots are checked in memory and thrown away. None are saved.</li>
+    <li><strong>A short history stays on the phone.</strong> For each close it keeps the time, the app's name and whether it was an image or words. Never the words themselves, a picture or a web address. Delete it from History and wiping data in the app.</li>
+    <li><strong>No backups.</strong> Settings and history are kept out of Google's cloud backup and device transfer.</li>
+    <li><strong>Uninstalling removes everything</strong> the app kept.</li>
   </ul>
 
   <h2>This website</h2>
