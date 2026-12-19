@@ -52,7 +52,7 @@ header.nav{position:sticky;top:0;z-index:5;background:rgba(20,16,13,.82);backdro
 .hero::before{content:"";position:absolute;inset:-30% -10% auto auto;width:720px;height:720px;background:radial-gradient(closest-side,rgba(245,165,36,.14),transparent);pointer-events:none}
 .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
 @media (max-width:920px){.hero .wrap{grid-template-columns:1fr}.hero{padding-top:56px}}
-.eyebrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:20px}
+.eyebrow{display:flex;flex-wrap:nowrap;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:20px}
 .soon{white-space:nowrap;margin-left:6px;padding:4px 10px;border-radius:999px;border:1px solid rgba(245,165,36,.35);color:var(--fg);font-size:11.5px;letter-spacing:.05em}
 .eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(245,165,36,.18)}
 h1,h2,h3{font-family:var(--serif);font-weight:650;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
@@ -160,6 +160,15 @@ code{font:600 13.5px/1.5 ui-monospace,Consolas,monospace;background:#332920;bord
 .support p{margin:0;max-width:760px}
 .support a,footer a{color:var(--fg);text-underline-offset:3px}
 footer .links{display:flex;gap:20px}
+.heads-up{display:flex;gap:10px;align-items:flex-start;margin:18px 0 0;font-size:14.5px;color:var(--muted);max-width:34em}
+.heads-up svg{width:18px;height:18px;flex:none;margin-top:2px;color:var(--accent)}
+.heads-up a{color:var(--fg);text-underline-offset:3px}
+.warn-box{margin:36px 0 0;max-width:760px;background:rgba(245,165,36,.07);border:1px solid rgba(245,165,36,.28);border-radius:16px;padding:24px 26px}
+.warn-box h3{font-size:22px;margin:0 0 10px}
+.warn-box p,.warn-box li{color:var(--muted);font-size:16px}
+.warn-box p{margin:0 0 12px}
+.warn-box ul{margin:0 0 12px;padding-left:20px;display:grid;gap:8px}
+.warn-box b{color:var(--fg)}
 .note{display:block;margin-top:6px;font-size:14px;color:var(--muted);opacity:.85}
 .quote{margin:40px 0 0;padding:28px 30px;border-left:3px solid var(--accent);background:var(--card);border-radius:0 14px 14px 0;max-width:760px}
 .quote p{margin:0;font:500 22px/1.45 var(--serif);letter-spacing:-.01em}
@@ -207,6 +216,7 @@ footer .links{display:flex;gap:20px}
             Get it for Android
           </a>
         </div>
+        <p class="heads-up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16.5h.01"/></svg><span>Windows and Android will show a warning when you install. That's normal for a new free app. <a href="#warnings">Here's why, and what to tap.</a></span></p>
         <div class="meta">
           <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>No subscription</span>
           <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>No account</span>
@@ -345,6 +355,15 @@ footer .links{display:flex;gap:20px}
     <div class="wrap">
       <p class="kicker">Install</p>
       <h2>Running in about two minutes.</h2>
+      <div class="warn-box" id="warnings">
+        <h3>You'll see a warning while installing. Here's why.</h3>
+        <p>Big companies pay for code-signing certificates and app store listings that make these warnings go away. Xclude is free and made by one person, so it doesn't have those yet. The warning means "Windows or Google doesn't know this app yet". It doesn't mean something is wrong with it.</p>
+        <ul>
+          <li><b>On Windows:</b> "Windows protected your PC" (SmartScreen). Choose <b>More info</b>, then <b>Run anyway</b>.</li>
+          <li><b>On Android:</b> a prompt to allow installs from your browser or Files app, because the app isn't on Google Play. Allow it once, and turn it off again afterwards if you like. If Play Protect says it doesn't recognise the app, tap <b>More details</b>, then <b>Install anyway</b>.</li>
+        </ul>
+        <p>Want to be sure the file hasn't been tampered with? Check its SHA-256 fingerprint (shown in the steps below) against your download. Neither app sends anything over the internet, so there's nothing for it to leak.</p>
+      </div>
       <ol class="install">
         <li><b>Download the installer.</b><span>It's large, about <span class="js-size">324 MB</span>, because the detection models are inside it. That's what lets it work offline.</span></li>
         <li><b>Open it. If Windows shows "Windows protected your PC", choose More info, then Run anyway.</b><span>Windows shows this for new apps that haven't built a reputation yet.</span></li>
