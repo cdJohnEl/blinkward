@@ -10,7 +10,7 @@ The landing page for Xclude (the Windows app built from `cdJohnEl/nsfw-ban`), se
 Every installer download is counted by GitHub. Check the total any time:
 
 ```
-https://api.github.com/repos/cdJohnEl/blinkward/releases
+https://api.github.com/repos/cdJohnEl/xclude/releases
 ```
 
 Each `.exe` asset there has a `download_count`. The landing page adds them up and shows the total under the Download button.
