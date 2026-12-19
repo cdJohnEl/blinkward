@@ -1,0 +1,45 @@
+# Publishes the Windows installer as a public Release download.
+# Push a branch named upload/<version> (for example upload/1.0.7) that holds the
+# installer split into parts under installer-parts/ (each under GitHub's 100 MB file limit).
+# This workflow joins the parts, creates Release v<version> with the .exe attached,
+# then deletes the upload branch so the big parts don't stay around.
+name: Publish installer
+
+on:
+  push:
+    branches: ["upload/**"]
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Join the installer parts
+        id: join
+        run: |
+          version="${GITHUB_REF_NAME#upload/}"
+          name=$(cat installer-parts/NAME)
+          cat installer-parts/part-* > "$name"
+          echo "Expected: $(cat installer-parts/SHA256)"
+          echo "$(cat installer-parts/SHA256)  $name" | sha256sum -c -
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "file=$name" >> "$GITHUB_OUTPUT"
+
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v${{ steps.join.outputs.version }}" "${{ steps.join.outputs.file }}" \
+            --repo "$GITHUB_REPOSITORY" --target main \
+            --title "Blinkward ${{ steps.join.outputs.version }}" \
+            --notes "For Windows 10 and 11, 64-bit. Download the .exe below and run it. If Windows shows \"Windows protected your PC\", choose More info, then Run anyway." \
+            --latest
+
+      - name: Delete the upload branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/$GITHUB_REF_NAME"
