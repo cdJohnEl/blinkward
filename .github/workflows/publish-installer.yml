@@ -35,12 +35,13 @@ jobs:
         run: |
           # Replace an existing release of the same version (for example after a rename).
           gh release delete "v${{ steps.join.outputs.version }}" --repo "$GITHUB_REPOSITORY" --cleanup-tag -y || true
+          printf '%s\n\nSHA-256: %s\n' \
+            'For Windows 10 and 11, 64-bit. Download the .exe below and run it. If Windows shows "Windows protected your PC", choose More info, then Run anyway.' \
+            "$(cat installer-parts/SHA256)" > notes.md
           gh release create "v${{ steps.join.outputs.version }}" "${{ steps.join.outputs.file }}" \
             --repo "$GITHUB_REPOSITORY" --target main \
             --title "Xclude ${{ steps.join.outputs.version }}" \
-            --notes "For Windows 10 and 11, 64-bit. Download the .exe below and run it. If Windows shows \"Windows protected your PC\", choose More info, then Run anyway.
-
-SHA-256: $(cat installer-parts/SHA256)" \
+            --notes-file notes.md \
             --latest
 
       - name: Delete the upload branch
